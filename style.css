@@ -1,0 +1,285 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fecfef, #ffc3a0);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    color: #fff;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* شاشة المقدمة */
+#intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 1s ease;
+}
+
+.intro-initials {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #ff3366;
+    animation: heartbeat 1.5s infinite, fadeOutIntro 2s ease 1.5s forwards;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+.intro-heart-icon {
+    font-size: 2.5rem;
+    color: #ff3366;
+}
+
+@keyframes fadeOutIntro {
+    to { opacity: 0; transform: scale(2); }
+}
+
+#intro-screen h1 {
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeInIntro 1s ease 2.5s forwards;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+@keyframes fadeInIntro {
+    to { opacity: 1; transform: translateY(-20px); }
+}
+
+.loader {
+    border: 4px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 4px solid #ff3366;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin-top: 30px;
+    opacity: 0;
+    animation: fadeInIntro 1s ease 3s forwards;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* الحاوية الرئيسية */
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(15px);
+    padding: 45px;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px 0 rgba(31, 38, 135, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    max-width: 650px;
+    width: 92%;
+    z-index: 10;
+    position: relative;
+    animation: fadeInMain 1s ease 3.5s backwards;
+}
+
+@keyframes fadeInMain {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* تصميم شارة الحروف Y & N */
+.initials-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 51, 102, 0.1);
+    padding: 8px 25px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 51, 102, 0.3);
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(255, 51, 102, 0.15);
+}
+
+.initials-badge .letter {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ff3366;
+    letter-spacing: 1px;
+}
+
+.badge-heart {
+    font-size: 1.2rem;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+}
+
+h1 {
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+    color: #ff3366;
+    text-shadow: 1px 1px 2px rgba(255, 51, 102, 0.2);
+}
+
+.main-paragraph {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    margin-bottom: 30px;
+    color: #555;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+/* تنسيق العداد */
+.counter-box {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.time-unit {
+    background: rgba(255, 51, 102, 0.1);
+    padding: 12px 18px;
+    border-radius: 15px;
+    min-width: 85px;
+    border: 1px solid rgba(255, 51, 102, 0.2);
+    transition: 0.3s;
+}
+
+.time-unit:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 51, 102, 0.15);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.time-unit span {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ff3366;
+}
+
+.time-unit label {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 600;
+}
+
+/* زر التفاعل */
+.btn-love {
+    background: linear-gradient(45deg, #ff3366, #ff6699);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 6px 20px rgba(255, 51, 102, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-love:before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: 0.5s;
+}
+
+.btn-love:hover {
+    background: linear-gradient(45deg, #ff6699, #ff3366);
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(255, 51, 102, 0.7);
+}
+
+.btn-love:hover:before {
+    left: 100%;
+}
+
+/* رسالة مخفية */
+#hidden-message {
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(255, 51, 102, 0.1);
+    border-radius: 15px;
+    border-right: 5px solid #ff3366;
+    color: #444;
+    line-height: 1.8;
+    font-size: 1.1rem;
+    
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-20px);
+    transition: all 0.8s ease-in-out;
+}
+
+#hidden-message.show {
+    max-height: 200px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* قلوب الخلفية المتطايرة */
+.floating-heart {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.7);
+    animation: floatUp 8s linear infinite;
+    z-index: 1;
+    user-select: none;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(110vh) scale(0.6) rotate(0deg);
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(50vh) scale(1.2) rotate(180deg);
+    }
+    75% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) scale(0.8) rotate(360deg);
+        opacity: 0;
+    }
+}
+

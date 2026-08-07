@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية خاصة لكِ ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- شاشة المقدمة (Intro Screen) -->
+    <div id="intro-screen">
+        <div class="intro-initials">
+            <span class="letter">Y</span>
+            <span class="intro-heart-icon">❤️</span>
+            <span class="letter">N</span>
+        </div>
+        <h1>إلى من ملكت قلبي</h1>
+        <div class="loader"></div>
+    </div>
+
+    <!-- قلوب الخلفية المتحركة -->
+    <div class="floating-heart" style="left: 5%; animation-duration: 6s; font-size: 24px;">❤️</div>
+    <div class="floating-heart" style="left: 15%; animation-duration: 8s; font-size: 32px;">💖</div>
+    <div class="floating-heart" style="left: 35%; animation-duration: 7s; font-size: 28px;">💗</div>
+    <div class="floating-heart" style="left: 65%; animation-duration: 9s; font-size: 36px;">❤️</div>
+    <div class="floating-heart" style="left: 85%; animation-duration: 6.5s; font-size: 26px;">💓</div>
+
+    <div class="container">
+        <!-- عرض الحرفين بشكل مميز -->
+        <div class="initials-badge">
+            <span class="letter">Y</span>
+            <span class="badge-heart">❤️</span>
+            <span class="letter">N</span>
+        </div>
+
+        <h1>إلى أجمل ما أملك</h1>
+        <p class="main-paragraph">
+            وجودكِ في حياتي هو النعمة التي أبتسم كلما ذكرتها. هذا الموقع البسيط هو مساحة صغيرة أردت أن أجمع فيها مشاعري لكِ، لتدركي كم أنكِ غالية على قلبي وكم أحب تفاصيلكِ.
+        </p>
+
+        <div class="counter-box">
+            <div class="time-unit">
+                <span id="days">0</span>
+                <label>يوم</label>
+            </div>
+            <div class="time-unit">
+                <span id="hours">0</span>
+                <label>ساعة</label>
+            </div>
+            <div class="time-unit">
+                <span id="minutes">0</span>
+                <label>دقيقة</label>
+            </div>
+            <div class="time-unit">
+                <span id="seconds">0</span>
+                <label>ثانية</label>
+            </div>
+        </div>
+
+        <button class="btn-love" onclick="showMessage()">اضغطي هنا ❤️</button>
+
+        <div id="hidden-message">
+            <p style="margin: 0;">أنتِ لستِ فقط جزءاً من أيامي، أنتِ أيامي كلها. دمتِ لي شيئاً جميلاً لا ينتهي. بحبكِ! 🥰</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. التعامل مع المقدمة (Intro Screen)
+        window.onload = function() {
+            const introScreen = document.getElementById('intro-screen');
+            setTimeout(() => {
+                introScreen.style.opacity = '0';
+                setTimeout(() => {
+                    introScreen.style.display = 'none';
+                }, 1000);
+            }, 3500);
+        }
+
+        // 2. إظهار الرسالة المخفية
+        function showMessage() {
+            const msg = document.getElementById('hidden-message');
+            msg.classList.toggle('show');
+        }
+
+        // 3. العداد يبدأ من تاريخ 31 يوليو 2026
+        const startDate = new Date("2026-07-31T00:00:00");
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            // حماية العداد لو التاريخ في المستقبل
+            if (diff < 0) {
+                document.getElementById('days').innerText = "0";
+                document.getElementById('hours').innerText = "0";
+                document.getElementById('minutes').innerText = "0";
+                document.getElementById('seconds').innerText = "0";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+            document.getElementById('seconds').innerText = seconds;
+        }
+
+        setInterval(updateCounter, 1000);
+        updateCounter();
+    </script>
+</body>
+</html>
